@@ -2486,7 +2486,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "claimed",
+   "status": "review",
    "attempts": 0,
    "exclude": [],
    "chat": "C0008",
@@ -2505,8 +2505,16 @@
    "created_by": "owner (chat)",
    "created_at": "2026-11-27T08:37:26+05:30",
    "queued_at": "2026-11-27T08:37:26+05:30",
-   "claimed_by": "claude-1",
-   "result": null,
+   "claimed_by": null,
+   "result": {
+    "by": "claude-1",
+    "at": "2026-11-29T03:21:05+05:30",
+    "file": "outputs/T0030.md",
+    "text": "# T0030: vehicle assets done. Pull request: https://github.com/shloki-loki/CATE/pull/16\n\nBranch `cate/T0030-vehicle-assets`.\n\n**Models** (original, built from boxes and cylinders; `game/public/assets/vehicles/`, in the manifest as `vehicle.car01`, `vehicle.bike01`, `vehicle.truck01`):\n| file | size | nodes | materials |\n|---|---|---|---|\n| car01.glb (sedan def) | 58,596 B | 30 | 7 |\n| bike01.glb | 62,132 B | 32 | 7 |\n| truck01.glb | 60,388 B | 31 | 8 |\n\n**Checks**\n- Wheel nodes `wheel_FL/FR/RL/RR` are in all three files. Each is a pivot holding a spinner child. The export script and the tests verify this.\n- Materials are glTF `pbrMetallicRoughness` with `baseColorFactor` (albedo) and `metallicFactor`. The export script fails if any material lacks them.\n- Every file is under 150 KB (about 60 KB each). The Khronos glTF validator reports 0 errors and 0 warnings.\n- Physics: `Vehicle` now accepts `{ model }`, a loaded glTF scene that it clones. It poses the wheel nodes from the telemetry. A missing wheel node throws a clear error. `tests/unit/vehicleAssets.test.ts` loads each .glb with GLTFLoader, attaches it to `Vehicle` on real Rapier, and drives it for 3 s without errors.\n- `npm run check` in `game/` (typecheck, lint, 149 vitest tests, build) and `python3 -m unittest discover -s tests` pass. One unrelated city test timed out once under load and passed on re-run.\n\n**Other changes**\n- New `bike` and `truck` entries in `VEHICLE_DEFS`.\n- `npm run vehicles:export` (`tools/export-vehicles.mjs`) regenerates and validates the files.\n\n**Caveats**\n- The raycast vehicle needs four wheel rays, so the bike has four wheel nodes: a front pair and a rear pair 0.9 m apart. A narrower bike and a lighter one both flipped in the existing arena test. It is a stable quad-like bike, not a two-wheeler.\n- Because of the bike, I loosened a sanity test in `drive.test.ts` from mass > 500 kg to > 150 kg.\n- The game does not load these files at runtime yet. The built-in model is still the default, and the glTF is used when `model` is passed. The models are simple low-poly shapes.\n- `Vehicle.dispose()` disposes the geometry of a cloned model, which is shared. Three.js re-uploads it if another car still uses it.\n",
+    "tokens_in": 120000,
+    "tokens_out": 25000,
+    "model": "claude-sonnet-5-5"
+   },
    "reviews": [],
    "history": [
     {
@@ -2520,13 +2528,20 @@
      "actor": "claude-1",
      "event": "claimed",
      "detail": "Sonnet 5.5"
+    },
+    {
+     "at": "2026-11-29T03:21:05+05:30",
+     "actor": "claude-1",
+     "event": "submitted for review",
+     "detail": "145,000 tokens"
     }
    ],
-   "updated_at": "2026-11-29T03:17:46+05:30",
+   "updated_at": "2026-11-29T03:21:05+05:30",
    "claimed_at": "2026-11-29T03:17:46+05:30",
    "run_model": "claude-sonnet-5-5",
    "run_effort": "medium",
-   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998"
+   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998",
+   "review_queued_at": "2026-11-29T03:21:05+05:30"
   },
   {
    "id": "T0031",
