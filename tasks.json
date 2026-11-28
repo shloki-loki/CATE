@@ -2432,7 +2432,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "claimed",
+   "status": "review",
    "attempts": 0,
    "exclude": [],
    "chat": "C0008",
@@ -2451,8 +2451,16 @@
    "created_by": "owner (chat)",
    "created_at": "2026-11-27T08:37:26+05:30",
    "queued_at": "2026-11-27T08:37:26+05:30",
-   "claimed_by": "gpt-1",
-   "result": null,
+   "claimed_by": null,
+   "result": {
+    "by": "gpt-1",
+    "at": "2026-11-29T03:26:27+05:30",
+    "file": "outputs/T0029.md",
+    "text": "# T0029 — Building assets for Neon Coast\n\n[Pull request #17](https://github.com/shloki-loki/CATE/pull/17) · commit `bc8dfe2`\n\n- Generated 12 original variants across all seven city styles from `game/assets/buildings/variants.json`. The models cover hotels, shops, offices, towers, warehouses, houses, and an apartment block. Tier setbacks, hip and gable roofs, awnings and balconies give the variants different silhouettes.\n- Exported self-contained binary glTF files under `game/public/assets/buildings/`. Each has an embedded procedural 256 × 128 RGB atlas with UVs for facade bays, entrances, roofs, and trim.\n- Registered style-keyed asset IDs, byte sizes, bounds, and tier/roof placement metadata in the asset manifest. Model origins are centred at ground level in metres with the front facing +Z. The catalog is ready for city placement. The game currently renders its lot-generated city geometry.\n- Regenerate with `cd game && npm run buildings:export` after `npm ci`.\n\n## Verification\n\n- **Distinct variants and size.** 12 GLBs, 32–996 triangles each. Files range from 7,508 to 75,192 bytes, with a combined size of 342,288 bytes. A second export matched the SHA-256 of every GLB and the manifest.\n- **glTF and UVs.** The Khronos validator reported zero errors and zero warnings across the set. The browser test checked UV bounds and vertical UV direction on all models.\n- **Browser loading.** Headless Chromium downloaded all 12 models from the production build, decoded each embedded PNG with Three.js, and rendered textured pixels in WebGL with no browser errors.\n- **Regression checks.** `npm run check` passed typecheck, lint, 142 unit tests, and the production build. `python3 -m unittest discover -s tests` passed 39 tests.\n- The full Playwright suite passed all 11 tests with system Chromium, including the new building asset test and the existing gameplay tests.\n",
+    "tokens_in": 28000,
+    "tokens_out": 7800,
+    "model": "gpt-6.2-sol"
+   },
    "reviews": [],
    "history": [
     {
@@ -2466,13 +2474,20 @@
      "actor": "gpt-1",
      "event": "claimed",
      "detail": "GPT-6.2 Sol"
+    },
+    {
+     "at": "2026-11-29T03:26:27+05:30",
+     "actor": "gpt-1",
+     "event": "submitted for review",
+     "detail": "35,800 tokens"
     }
    ],
-   "updated_at": "2026-11-29T03:17:44+05:30",
+   "updated_at": "2026-11-29T03:26:27+05:30",
    "claimed_at": "2026-11-29T03:17:44+05:30",
    "run_model": "gpt-6.2-sol",
    "run_effort": "medium",
-   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998"
+   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998",
+   "review_queued_at": "2026-11-29T03:26:27+05:30"
   },
   {
    "id": "T0030",
