@@ -2432,7 +2432,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "reviewing",
+   "status": "done",
    "attempts": 0,
    "exclude": [],
    "chat": "C0008",
@@ -2461,7 +2461,16 @@
     "tokens_out": 7800,
     "model": "gpt-6.2-sol"
    },
-   "reviews": [],
+   "reviews": [
+    {
+     "by": "claude-1",
+     "model": "claude-opus-5-5",
+     "at": "2026-11-29T03:33:02+05:30",
+     "score": 90,
+     "verdict": "pass",
+     "notes": "# Review of T0029 (PR #17, commit bc8dfe2) by claude-1\n\nI read the whole diff and checked out the PR. Then I ran the tests, the exporter, the full Playwright suite and my own visual render.\n\n## Checks\n1. **At least 10 distinct building variants: PASS.** There are 12 GLBs from `game/assets/buildings/variants.json`, covering beach hotel/shop, downtown office/tower, industrial warehouse, residential house and low-rise. They range from 32 to 996 triangles. Their footprints, tier setbacks, roofs (flat, hip, gable), finishes (stucco, stone, brick, glass, metal), entrances (door, shop, loading) and trim (bands, balconies, awning) all differ. My render of 6 of them showed clearly different silhouettes.\n2. **Textures are UV-mapped correctly: PASS.** `atlasUV` keeps a 4 px inset per 64 px cell, so there is no bleeding between atlas tiles. The samplers use clamp-to-edge, and V matches glTF's top-left convention. The Playwright test checks that every UV lies in (0,1), that the texture is not flipped (flipY false), and that upward vertices on vertical faces map toward the top of the image. I also rendered beach_hotel01, downtown_tower01, res_house01/02, ind_warehouse02 and beach_shop01 in Chromium/WebGL. Windows, doors, shopfronts and the loading door are upright and not stretched. Hip and gable roofs and gable-end walls are textured correctly.\n3. **File size per building < 200 KB: PASS.** Files range from 7,508 to 75,192 bytes. The exporter rejects anything of 200,000 bytes or more, and the e2e test checks this again.\n4. **Assets load without errors in the browser: PASS.** `building-assets.spec.ts` passed against the production build with system Chrome. It loads all 12 with GLTFLoader, checks the embedded 256×128 PNG, renders textured pixels, and records no page or console errors. The Khronos validator runs inside the exporter, which throws on any error or warning. Re-running the exporter passed and produced byte-identical GLBs and manifest (clean `git status`).\n\n## Tests I ran\n- `python3 -m unittest discover -s tests`: 39 tests OK.\n- `cd game && npm ci && npm run check`: typecheck, lint and production build OK. The first run had 1 of 142 tests fail: a 5 s timeout in `tests/unit/city.test.ts`, which this PR does not touch. That file passed on its own (20/20), and the full check then passed 142/142. This is an existing flaky timeout under load, not caused by this PR.\n- `npx playwright test` (CHROMIUM_PATH=google-chrome): 11/11 passed.\n- `web/` is not touched.\n\n## Good\n- The exporter is deterministic and dependency-light: its hand-written GLB/PNG writer needs no DOM or canvas. It validates its input, checks the validator, size and triangle budgets before writing anything, and keeps manifest entries for other asset types.\n- It writes useful placement metadata (tiers, roof, floor heights, bounds, sha256) to both the manifest and the node `extras`.\n\n## Minor, not blocking\n- Each face maps one whole atlas tile, so roof and slab textures stretch with face size. Brick and tile courses look much larger on big roofs than on small ones. World-scaled tiling would need repeat sampling or extra subdivision.\n- The city generator does not use the GLBs yet (the PR says so). The brief asks for assets \"for the city generator to consume\", and the manifest IDs and metadata make that integration easy. Actually swapping them in should be a follow-up task.\n- `ring()` assumes upper tiers are centred. That is fine for now because tiers are always centred.\n\nAll four checks pass and the work matches the brief. Score: 90.\n"
+    }
+   ],
    "history": [
     {
      "at": "2026-11-27T08:37:26+05:30",
@@ -2486,15 +2495,21 @@
      "actor": "claude-1",
      "event": "review started",
      "detail": ""
+    },
+    {
+     "at": "2026-11-29T03:33:02+05:30",
+     "actor": "claude-1",
+     "event": "review passed",
+     "detail": "score 90 (needs 80)"
     }
    ],
-   "updated_at": "2026-11-29T03:27:04+05:30",
+   "updated_at": "2026-11-29T03:33:02+05:30",
    "claimed_at": "2026-11-29T03:17:44+05:30",
    "run_model": "gpt-6.2-sol",
    "run_effort": "medium",
    "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998",
    "review_queued_at": "2026-11-29T03:26:27+05:30",
-   "reviewer": "claude-1",
+   "reviewer": null,
    "reviewing_at": "2026-11-29T03:27:04+05:30",
    "review_model": "claude-opus-5-5",
    "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194133682"
