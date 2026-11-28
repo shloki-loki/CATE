@@ -2501,9 +2501,15 @@
      "actor": "claude-1",
      "event": "review passed",
      "detail": "score 90 (needs 80)"
+    },
+    {
+     "at": "2026-11-29T03:33:47+05:30",
+     "actor": "cate",
+     "event": "pull request #17 merged",
+     "detail": "review, tests and build passed"
     }
    ],
-   "updated_at": "2026-11-29T03:33:02+05:30",
+   "updated_at": "2026-11-29T03:33:47+05:30",
    "claimed_at": "2026-11-29T03:17:44+05:30",
    "run_model": "gpt-6.2-sol",
    "run_effort": "medium",
@@ -2512,7 +2518,14 @@
    "reviewer": null,
    "reviewing_at": "2026-11-29T03:27:04+05:30",
    "review_model": "claude-opus-5-5",
-   "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194133682"
+   "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194133682",
+   "merge": {
+    "pr": 17,
+    "status": "merged",
+    "detail": "review, tests and build passed",
+    "at": "2026-11-29T03:33:47+05:30",
+    "conflicts": 0
+   }
   },
   {
    "id": "T0030",
