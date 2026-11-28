@@ -1,0 +1,178 @@
+[
+  {
+    "id": "beach_hotel01",
+    "tiers": [
+      [26, 18, 2],
+      [24, 16, 5],
+      [16, 12, 1]
+    ],
+    "floorHeight": 3.2,
+    "groundHeight": 4.5,
+    "wall": "#efd7ba",
+    "accent": "#dd7f69",
+    "roof": "#747b80",
+    "finish": "stucco",
+    "entry": "shop",
+    "detail": "balconies"
+  },
+  {
+    "id": "beach_hotel02",
+    "tiers": [
+      [32, 20, 1],
+      [29, 16, 5]
+    ],
+    "floorHeight": 3.2,
+    "groundHeight": 4.5,
+    "wall": "#b1ddd4",
+    "accent": "#e9e3c9",
+    "roof": "#778e85",
+    "finish": "stucco",
+    "entry": "shop",
+    "detail": "bands"
+  },
+  {
+    "id": "beach_shop01",
+    "tiers": [[15, 11, 1]],
+    "floorHeight": 3.2,
+    "groundHeight": 4.5,
+    "wall": "#edcc9f",
+    "accent": "#228888",
+    "roof": "#8b8173",
+    "finish": "stucco",
+    "entry": "shop",
+    "detail": "awning"
+  },
+  {
+    "id": "beach_shop02",
+    "tiers": [
+      [19, 13, 2],
+      [12, 9, 1]
+    ],
+    "floorHeight": 3.2,
+    "groundHeight": 4.5,
+    "wall": "#f7c1af",
+    "accent": "#b34867",
+    "roof": "#8a7472",
+    "finish": "stucco",
+    "entry": "shop",
+    "detail": "awning"
+  },
+  {
+    "id": "downtown_office01",
+    "tiers": [
+      [22, 20, 6],
+      [18, 16, 2]
+    ],
+    "floorHeight": 3.6,
+    "groundHeight": 4.5,
+    "wall": "#b8ae98",
+    "accent": "#8b7b64",
+    "roof": "#747b80",
+    "finish": "stone",
+    "entry": "shop",
+    "detail": "bands"
+  },
+  {
+    "id": "downtown_tower01",
+    "tiers": [
+      [28, 24, 3],
+      [21, 17, 14],
+      [16, 12, 3]
+    ],
+    "floorHeight": 3.6,
+    "groundHeight": 4.5,
+    "wall": "#8eacb6",
+    "accent": "#456476",
+    "roof": "#747b80",
+    "finish": "glass",
+    "entry": "shop",
+    "detail": "bands"
+  },
+  {
+    "id": "downtown_tower02",
+    "tiers": [
+      [27, 21, 2],
+      [23, 18, 11],
+      [19, 14, 4],
+      [12, 10, 2]
+    ],
+    "floorHeight": 3.6,
+    "groundHeight": 4.5,
+    "wall": "#c9b7a2",
+    "accent": "#9d643e",
+    "roof": "#777664",
+    "finish": "stone",
+    "entry": "shop",
+    "detail": "bands"
+  },
+  {
+    "id": "ind_warehouse01",
+    "tiers": [[32, 21, 1]],
+    "floorHeight": 3.2,
+    "groundHeight": 8,
+    "roofRise": 2.5,
+    "roofKind": "gable",
+    "wall": "#b6b3a4",
+    "accent": "#606c6d",
+    "roof": "#7b8990",
+    "finish": "metal",
+    "entry": "loading"
+  },
+  {
+    "id": "ind_warehouse02",
+    "tiers": [
+      [26, 30, 1],
+      [16, 19, 1]
+    ],
+    "floorHeight": 3.2,
+    "groundHeight": 7,
+    "roofRise": 2,
+    "roofKind": "gable",
+    "wall": "#b08771",
+    "accent": "#615956",
+    "roof": "#817875",
+    "finish": "brick",
+    "entry": "loading"
+  },
+  {
+    "id": "res_house01",
+    "tiers": [[11, 9, 1]],
+    "floorHeight": 3,
+    "groundHeight": 3,
+    "roofRise": 2.6,
+    "roofKind": "hip",
+    "wall": "#f1e0ba",
+    "accent": "#588877",
+    "roof": "#a8563c",
+    "finish": "stucco",
+    "entry": "door"
+  },
+  {
+    "id": "res_house02",
+    "tiers": [[12, 14, 2]],
+    "floorHeight": 3,
+    "groundHeight": 3,
+    "roofRise": 2.8,
+    "roofKind": "hip",
+    "wall": "#d2b7a0",
+    "accent": "#637d96",
+    "roof": "#97533b",
+    "finish": "brick",
+    "entry": "door"
+  },
+  {
+    "id": "res_lowrise01",
+    "tiers": [
+      [21, 15, 4],
+      [14, 11, 1]
+    ],
+    "floorHeight": 3,
+    "groundHeight": 3,
+    "wall": "#dfc7a2",
+    "accent": "#82966e",
+    "roof": "#857a67",
+    "finish": "brick",
+    "entry": "door",
+    "detail": "balconies"
+  }
+]
