@@ -2501,7 +2501,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "review",
+   "status": "reviewing",
    "attempts": 0,
    "exclude": [],
    "chat": "C0008",
@@ -2549,14 +2549,24 @@
      "actor": "claude-1",
      "event": "submitted for review",
      "detail": "145,000 tokens"
+    },
+    {
+     "at": "2026-11-29T03:27:03+05:30",
+     "actor": "gpt-1",
+     "event": "review started",
+     "detail": ""
     }
    ],
-   "updated_at": "2026-11-29T03:21:05+05:30",
+   "updated_at": "2026-11-29T03:27:03+05:30",
    "claimed_at": "2026-11-29T03:17:46+05:30",
    "run_model": "claude-sonnet-5-5",
    "run_effort": "medium",
    "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998",
-   "review_queued_at": "2026-11-29T03:21:05+05:30"
+   "review_queued_at": "2026-11-29T03:21:05+05:30",
+   "reviewer": "gpt-1",
+   "reviewing_at": "2026-11-29T03:27:03+05:30",
+   "review_model": "gpt-6.2-astra",
+   "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194133682"
   },
   {
    "id": "T0031",
