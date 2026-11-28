@@ -1673,6 +1673,15 @@
    "title": "Finished T0030: Generate Vehicle Assets",
    "detail": "20,700 tokens; now review",
    "ref": "T0030"
+  },
+  {
+   "id": "J0187",
+   "at": "2026-11-29T03:38:21+05:30",
+   "by": "claude-1",
+   "kind": "claim",
+   "title": "Reviewing T0030: Generate Vehicle Assets",
+   "detail": "",
+   "ref": "T0030"
   }
  ]
 }

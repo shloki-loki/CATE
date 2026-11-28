@@ -2539,7 +2539,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "review",
+   "status": "reviewing",
    "attempts": 1,
    "exclude": [],
    "chat": "C0008",
@@ -2620,18 +2620,24 @@
      "actor": "gpt-1",
      "event": "submitted for review",
      "detail": "20,700 tokens"
+    },
+    {
+     "at": "2026-11-29T03:38:21+05:30",
+     "actor": "claude-1",
+     "event": "review started",
+     "detail": ""
     }
    ],
-   "updated_at": "2026-11-29T03:37:47+05:30",
+   "updated_at": "2026-11-29T03:38:21+05:30",
    "claimed_at": "2026-11-29T03:33:39+05:30",
    "run_model": "gpt-6.2-sol",
    "run_effort": "medium",
    "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194692979",
    "review_queued_at": "2026-11-29T03:37:47+05:30",
-   "reviewer": null,
-   "reviewing_at": "2026-11-29T03:27:03+05:30",
-   "review_model": "gpt-6.2-astra",
-   "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194133682",
+   "reviewer": "claude-1",
+   "reviewing_at": "2026-11-29T03:38:21+05:30",
+   "review_model": "claude-opus-5-5",
+   "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46195095366",
    "feedback": "Reviewed PR #16 at 735de591eae9379114ff3ad3374845e9777eb97b. Fail, 74/100.\n\n## Required checks\n\n- Wheel nodes pass. Every committed GLB has one pivot for each of wheel_FL, wheel_FR, wheel_RL and wheel_RR and each pivot has a spinner child.\n- Materials pass. All 7 car, 7 bike and 8 truck materials explicitly include baseColorFactor and metallicFactor.\n- Size passes. Car is 58,596 bytes, bike is 62,132 bytes and truck is 60,388 bytes. The Khronos validator reported zero errors and warnings for each committed file.\n- Load and attach passes for all three supplied models. The GLTFLoader and Rapier tests loaded each file, drove for 180 simulation steps and checked that the front wheel steered.\n\n## Required changes\n\n1. Fix failed construction in game/src/game/vehicles/Vehicle.ts around lines 89 and 112. Removing wheel_RR from the loaded sedan made the constructor throw as intended, but RapierPhysics.bodyCount rose from 0 to 1. The caller has no Vehicle handle to dispose, and the invisible chassis remains in the simulation. Validate the model before allocating physics or roll back the vehicle on failure. Extend the missing-wheel test to assert the body count is unchanged.\n2. Fix geometry ownership in Vehicle.dispose() around line 263. Spawning two sedans from one loaded GLB and disposing the first emitted 21 disposal events on source geometries while the second sedan still used them. This invalidates shared renderer resources and forces reuploads. Dispose only per-instance resources, including the cloned brake-light material. Add a two-instance lifecycle test checking that disposing either instance leaves borrowed geometry alone.\n3. Deliver the bike silhouette requested in the brief. The bike GLB has four visible tyres with left and right centres 0.90 m apart on both axles, making it a quad. Keep the four named physics pivots and stable ray positions, and decouple the visible wheels so the asset has one centred front tyre and one centred rear tyre that follow the physics.\n\nVerification passed on the PR checkout. All 39 Python tests and all 149 game tests passed. Game typecheck, lint and production build passed.\n"
   },
   {
