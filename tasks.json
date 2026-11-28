@@ -2486,7 +2486,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "queued",
+   "status": "claimed",
    "attempts": 0,
    "exclude": [],
    "chat": "C0008",
@@ -2505,7 +2505,7 @@
    "created_by": "owner (chat)",
    "created_at": "2026-11-27T08:37:26+05:30",
    "queued_at": "2026-11-27T08:37:26+05:30",
-   "claimed_by": null,
+   "claimed_by": "claude-1",
    "result": null,
    "reviews": [],
    "history": [
@@ -2514,9 +2514,19 @@
      "actor": "owner",
      "event": "created",
      "detail": "gpt-6.2-sol"
+    },
+    {
+     "at": "2026-11-29T03:17:46+05:30",
+     "actor": "claude-1",
+     "event": "claimed",
+     "detail": "Sonnet 5.5"
     }
    ],
-   "updated_at": "2026-11-27T08:37:26+05:30"
+   "updated_at": "2026-11-29T03:17:46+05:30",
+   "claimed_at": "2026-11-29T03:17:46+05:30",
+   "run_model": "claude-sonnet-5-5",
+   "run_effort": "medium",
+   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998"
   },
   {
    "id": "T0031",
