@@ -2432,7 +2432,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "review",
+   "status": "reviewing",
    "attempts": 0,
    "exclude": [],
    "chat": "C0008",
@@ -2480,14 +2480,24 @@
      "actor": "gpt-1",
      "event": "submitted for review",
      "detail": "35,800 tokens"
+    },
+    {
+     "at": "2026-11-29T03:27:04+05:30",
+     "actor": "claude-1",
+     "event": "review started",
+     "detail": ""
     }
    ],
-   "updated_at": "2026-11-29T03:26:27+05:30",
+   "updated_at": "2026-11-29T03:27:04+05:30",
    "claimed_at": "2026-11-29T03:17:44+05:30",
    "run_model": "gpt-6.2-sol",
    "run_effort": "medium",
    "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998",
-   "review_queued_at": "2026-11-29T03:26:27+05:30"
+   "review_queued_at": "2026-11-29T03:26:27+05:30",
+   "reviewer": "claude-1",
+   "reviewing_at": "2026-11-29T03:27:04+05:30",
+   "review_model": "claude-opus-5-5",
+   "review_run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194133682"
   },
   {
    "id": "T0030",
