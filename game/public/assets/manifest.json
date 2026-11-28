@@ -1,4 +1,485 @@
 {
   "version": 1,
-  "assets": {}
+  "assets": {
+    "building.beach_hotel01": {
+      "type": "gltf",
+      "url": "assets/buildings/beach_hotel01.glb",
+      "bytes": 39232,
+      "triangles": 484,
+      "bounds": {
+        "min": [
+          -13,
+          0,
+          -9
+        ],
+        "max": [
+          13,
+          26.899999618530273,
+          9.699999809265137
+        ]
+      },
+      "sha256": "ff3ba0f03ab84d6131c27a10b570e6a3547f50a59f527f66a741a20a720c1e8c",
+      "meta": {
+        "style": "beach_hotel",
+        "tiers": [
+          {
+            "width": 26,
+            "depth": 18,
+            "bottom": 0,
+            "top": 7.7
+          },
+          {
+            "width": 24,
+            "depth": 16,
+            "bottom": 7.7,
+            "top": 23.7
+          },
+          {
+            "width": 16,
+            "depth": 12,
+            "bottom": 23.7,
+            "top": 26.9
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.2
+      }
+    },
+    "building.beach_hotel02": {
+      "type": "gltf",
+      "url": "assets/buildings/beach_hotel02.glb",
+      "bytes": 33320,
+      "triangles": 400,
+      "bounds": {
+        "min": [
+          -16.1200008392334,
+          0,
+          -10.119999885559082
+        ],
+        "max": [
+          16.1200008392334,
+          20.5,
+          10.119999885559082
+        ]
+      },
+      "sha256": "d64fcfb6717cb21d2b7839f42edcc3ccf1a475396442530efbe2b1f3dc4495cf",
+      "meta": {
+        "style": "beach_hotel",
+        "tiers": [
+          {
+            "width": 32,
+            "depth": 20,
+            "bottom": 0,
+            "top": 4.5
+          },
+          {
+            "width": 29,
+            "depth": 16,
+            "bottom": 4.5,
+            "top": 20.5
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.2
+      }
+    },
+    "building.beach_shop01": {
+      "type": "gltf",
+      "url": "assets/buildings/beach_shop01.glb",
+      "bytes": 8292,
+      "triangles": 44,
+      "bounds": {
+        "min": [
+          -7.5,
+          0,
+          -5.5
+        ],
+        "max": [
+          7.5,
+          4.5,
+          6.449999809265137
+        ]
+      },
+      "sha256": "3ca215474394fbeb3467676886f757661d6b06bca90fc41443a936423bc73154",
+      "meta": {
+        "style": "beach_shop",
+        "tiers": [
+          {
+            "width": 15,
+            "depth": 11,
+            "bottom": 0,
+            "top": 4.5
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.2
+      }
+    },
+    "building.beach_shop02": {
+      "type": "gltf",
+      "url": "assets/buildings/beach_shop02.glb",
+      "bytes": 14584,
+      "triangles": 132,
+      "bounds": {
+        "min": [
+          -9.5,
+          0,
+          -6.5
+        ],
+        "max": [
+          9.5,
+          10.899999618530273,
+          7.449999809265137
+        ]
+      },
+      "sha256": "7673b7a52d1c47671a15c7b11e953c1d5fb72dc8c510367e7e3608a64e3068b5",
+      "meta": {
+        "style": "beach_shop",
+        "tiers": [
+          {
+            "width": 19,
+            "depth": 13,
+            "bottom": 0,
+            "top": 7.7
+          },
+          {
+            "width": 12,
+            "depth": 9,
+            "bottom": 7.7,
+            "top": 10.9
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.2
+      }
+    },
+    "building.downtown_office01": {
+      "type": "gltf",
+      "url": "assets/buildings/downtown_office01.glb",
+      "bytes": 35880,
+      "triangles": 428,
+      "bounds": {
+        "min": [
+          -11.119999885559082,
+          0,
+          -10.119999885559082
+        ],
+        "max": [
+          11.119999885559082,
+          29.700000762939453,
+          10.119999885559082
+        ]
+      },
+      "sha256": "30347ff079668530beb5c962f95c0d6fb1c38ee26bac5c454639117d11f32fcb",
+      "meta": {
+        "style": "downtown_office",
+        "tiers": [
+          {
+            "width": 22,
+            "depth": 20,
+            "bottom": 0,
+            "top": 22.5
+          },
+          {
+            "width": 18,
+            "depth": 16,
+            "bottom": 22.5,
+            "top": 29.700000000000003
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.6
+      }
+    },
+    "building.downtown_tower01": {
+      "type": "gltf",
+      "url": "assets/buildings/downtown_tower01.glb",
+      "bytes": 75192,
+      "triangles": 996,
+      "bounds": {
+        "min": [
+          -14.119999885559082,
+          0,
+          -12.119999885559082
+        ],
+        "max": [
+          14.119999885559082,
+          72.9000015258789,
+          12.119999885559082
+        ]
+      },
+      "sha256": "0537871c69f793f423aa5e4a154b7397963cf7a069471306565515902462b4ab",
+      "meta": {
+        "style": "downtown_tower",
+        "tiers": [
+          {
+            "width": 28,
+            "depth": 24,
+            "bottom": 0,
+            "top": 11.7
+          },
+          {
+            "width": 21,
+            "depth": 17,
+            "bottom": 11.7,
+            "top": 62.100000000000016
+          },
+          {
+            "width": 16,
+            "depth": 12,
+            "bottom": 62.100000000000016,
+            "top": 72.9
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.6
+      }
+    },
+    "building.downtown_tower02": {
+      "type": "gltf",
+      "url": "assets/buildings/downtown_tower02.glb",
+      "bytes": 74648,
+      "triangles": 980,
+      "bounds": {
+        "min": [
+          -13.619999885559082,
+          0,
+          -10.619999885559082
+        ],
+        "max": [
+          13.619999885559082,
+          69.30000305175781,
+          10.619999885559082
+        ]
+      },
+      "sha256": "d3eeca7cb7457f69be652570cb96743baddcb555e5d2a1737122719ec15e7e37",
+      "meta": {
+        "style": "downtown_tower",
+        "tiers": [
+          {
+            "width": 27,
+            "depth": 21,
+            "bottom": 0,
+            "top": 8.1
+          },
+          {
+            "width": 23,
+            "depth": 18,
+            "bottom": 8.1,
+            "top": 47.70000000000001
+          },
+          {
+            "width": 19,
+            "depth": 14,
+            "bottom": 47.70000000000001,
+            "top": 62.100000000000016
+          },
+          {
+            "width": 12,
+            "depth": 10,
+            "bottom": 62.100000000000016,
+            "top": 69.30000000000001
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 4.5,
+        "floorHeight": 3.6
+      }
+    },
+    "building.ind_warehouse01": {
+      "type": "gltf",
+      "url": "assets/buildings/ind_warehouse01.glb",
+      "bytes": 8720,
+      "triangles": 44,
+      "bounds": {
+        "min": [
+          -16,
+          0,
+          -10.5
+        ],
+        "max": [
+          16,
+          10.5,
+          10.5
+        ]
+      },
+      "sha256": "0225925a236a1b723fb5143404407846f9dfdf386ed778ac8daa4daf1edb7604",
+      "meta": {
+        "style": "ind_warehouse",
+        "tiers": [
+          {
+            "width": 32,
+            "depth": 21,
+            "bottom": 0,
+            "top": 8
+          }
+        ],
+        "roofKind": "gable",
+        "roofRise": 2.5,
+        "groundHeight": 8,
+        "floorHeight": 3.2
+      }
+    },
+    "building.ind_warehouse02": {
+      "type": "gltf",
+      "url": "assets/buildings/ind_warehouse02.glb",
+      "bytes": 11156,
+      "triangles": 76,
+      "bounds": {
+        "min": [
+          -13,
+          0,
+          -15
+        ],
+        "max": [
+          13,
+          12.199999809265137,
+          15
+        ]
+      },
+      "sha256": "aaf4b8b06de658efc3636f4ac4a3cce2a280a5c410ae8acae6f5f249a0d8821f",
+      "meta": {
+        "style": "ind_warehouse",
+        "tiers": [
+          {
+            "width": 26,
+            "depth": 30,
+            "bottom": 0,
+            "top": 7
+          },
+          {
+            "width": 16,
+            "depth": 19,
+            "bottom": 7,
+            "top": 10.2
+          }
+        ],
+        "roofKind": "gable",
+        "roofRise": 2,
+        "groundHeight": 7,
+        "floorHeight": 3.2
+      }
+    },
+    "building.res_house01": {
+      "type": "gltf",
+      "url": "assets/buildings/res_house01.glb",
+      "bytes": 7508,
+      "triangles": 32,
+      "bounds": {
+        "min": [
+          -5.5,
+          0,
+          -4.5
+        ],
+        "max": [
+          5.5,
+          5.599999904632568,
+          4.5
+        ]
+      },
+      "sha256": "5adfc37dae4da20baf7cac57b419cbbdc358fbe0aeb8fe463a01a95958109dab",
+      "meta": {
+        "style": "res_house",
+        "tiers": [
+          {
+            "width": 11,
+            "depth": 9,
+            "bottom": 0,
+            "top": 3
+          }
+        ],
+        "roofKind": "hip",
+        "roofRise": 2.6,
+        "groundHeight": 3,
+        "floorHeight": 3
+      }
+    },
+    "building.res_house02": {
+      "type": "gltf",
+      "url": "assets/buildings/res_house02.glb",
+      "bytes": 10704,
+      "triangles": 72,
+      "bounds": {
+        "min": [
+          -6,
+          0,
+          -7
+        ],
+        "max": [
+          6,
+          8.800000190734863,
+          7
+        ]
+      },
+      "sha256": "83a6aa5e86dcefd2259e57c7cd09abd5cec5e284a523cc4de01d7acd7d0e68a3",
+      "meta": {
+        "style": "res_house",
+        "tiers": [
+          {
+            "width": 12,
+            "depth": 14,
+            "bottom": 0,
+            "top": 6
+          }
+        ],
+        "roofKind": "hip",
+        "roofRise": 2.8,
+        "groundHeight": 3,
+        "floorHeight": 3
+      }
+    },
+    "building.res_lowrise01": {
+      "type": "gltf",
+      "url": "assets/buildings/res_lowrise01.glb",
+      "bytes": 23052,
+      "triangles": 248,
+      "bounds": {
+        "min": [
+          -10.5,
+          0,
+          -7.5
+        ],
+        "max": [
+          10.5,
+          15,
+          8.199999809265137
+        ]
+      },
+      "sha256": "61efdf1bb1236e473e8874ee2b8e666ed4d5167f54f9bd940018349f585f48fb",
+      "meta": {
+        "style": "res_lowrise",
+        "tiers": [
+          {
+            "width": 21,
+            "depth": 15,
+            "bottom": 0,
+            "top": 12
+          },
+          {
+            "width": 14,
+            "depth": 11,
+            "bottom": 12,
+            "top": 15
+          }
+        ],
+        "roofKind": "flat",
+        "roofRise": 0,
+        "groundHeight": 3,
+        "floorHeight": 3
+      }
+    }
+  }
 }
