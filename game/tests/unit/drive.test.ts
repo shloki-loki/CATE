@@ -148,7 +148,7 @@ describe('DriveController (pure)', () => {
 
   it('every def is complete and plausible', () => {
     for (const d of Object.values(VEHICLE_DEFS)) {
-      expect(d.mass).toBeGreaterThan(500);
+      expect(d.mass).toBeGreaterThan(150);
       expect(d.comHeight).toBeLessThan(d.height / 2);
       expect(d.gearbox.ratios.length).toBeGreaterThanOrEqual(4);
       for (let i = 1; i < d.gearbox.ratios.length; i++)

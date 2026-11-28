@@ -51,3 +51,4 @@ export {
   type DrivePhase,
 } from './arena';
 export { arenaView } from './arenaView';
+export { vehicleView, vehicleViewFromModel, type VehicleViewParts } from './vehicleView';

@@ -1,5 +1,5 @@
 import type { BodyHandle, PhysicsAPI, VehicleHandle, VehicleState, WheelControl } from '../../physics';
-import type { VehicleControlData, VehicleTelemetryData } from '../components';
+import type { CenteredWheelView, VehicleControlData, VehicleTelemetryData } from '../components';
 import type { VehicleDef } from './defs';
 import { driveStep, makeWheelControls } from './drive';
 
@@ -85,6 +85,7 @@ export interface WheelParts {
   wheelPivots: { position: { set(x: number, y: number, z: number): unknown }; rotation: { y: number } }[];
   wheelSpinners: { rotation: { x: number } }[];
   mounts: { x: number; y: number; z: number }[];
+  centeredWheels?: (CenteredWheelView | undefined)[];
   brakeLights: { emissiveIntensity: number } | null;
 }
 
@@ -97,5 +98,16 @@ export function poseWheelParts(p: WheelParts, tel: VehicleTelemetryData): void {
     pivot.rotation.y = tel.steer[i] ?? 0;
     p.wheelSpinners[i]!.rotation.x = tel.spin[i] ?? 0;
   }
+  p.centeredWheels?.forEach((wheel, axle) => {
+    if (!wheel) return;
+    const left = axle * 2;
+    const right = left + 1;
+    const mount = p.mounts[left]!;
+    // Both rays support the tyre. Average their travel and angles at the axle midpoint.
+    const suspension = ((tel.suspension[left] ?? 0) + (tel.suspension[right] ?? 0)) / 2;
+    wheel.pivot.position.set(0, mount.y - suspension, mount.z);
+    wheel.pivot.rotation.y = ((tel.steer[left] ?? 0) + (tel.steer[right] ?? 0)) / 2;
+    wheel.spinner.rotation.x = ((tel.spin[left] ?? 0) + (tel.spin[right] ?? 0)) / 2;
+  });
   if (p.brakeLights) p.brakeLights.emissiveIntensity = tel.braking ? 2.2 : 0.25;
 }

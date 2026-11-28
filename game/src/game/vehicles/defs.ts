@@ -7,7 +7,7 @@
  * or third-party vehicle names or designs.
  */
 export type Drivetrain = 'fwd' | 'rwd' | 'awd';
-export type BodyStyle = 'compact' | 'sports' | 'sedan' | 'van' | 'police';
+export type BodyStyle = 'compact' | 'sports' | 'sedan' | 'van' | 'police' | 'bike' | 'truck';
 
 export interface VehicleDef {
   id: string;
@@ -332,6 +332,104 @@ export const VEHICLE_DEFS: Record<string, VehicleDef> = {
     aero: { dragArea: 0.74, rollingResistance: 0.013 },
     damageThreshold: 550,
     maxHealth: 1200,
+  },
+  bike: {
+    id: 'bike',
+    name: 'Gull Bike',
+    style: 'bike',
+    color: 0xf2a900,
+    mass: 320,
+    length: 2.0,
+    width: 0.7,
+    height: 1.15,
+    groundClearance: 0.2,
+    comHeight: 0.26,
+    wheelbase: 1.4,
+    // Four support rays use this track for stability. The visible tyres sit on the centreline.
+    track: 0.9,
+    wheelRadius: 0.3,
+    wheelWidth: 0.14,
+    suspension: { ...base.suspension, stiffness: 40 },
+    tyres: { ...base.tyres, grip: 1.1 },
+    engine: {
+      idleRpm: 1100,
+      redlineRpm: 9500,
+      torqueCurve: [
+        [1100, 28],
+        [3500, 38],
+        [6500, 44],
+        [8500, 40],
+        [9500, 32],
+      ],
+      engineBrakeTorque: 18,
+    },
+    gearbox: {
+      ratios: [3.2, 2.1, 1.55, 1.2, 1.0],
+      reverse: 3.0,
+      finalDrive: 3.4,
+      efficiency: 0.88,
+      shiftUpRpm: 9000,
+      shiftDownRpm: 3500,
+      shiftTime: 0.15,
+    },
+    drivetrain: 'rwd',
+    brakes: { maxForce: 3_200, frontBias: 0.55, handbrakeForce: 1_500 },
+    steering: { maxAngle: 0.5, halfLockSpeed: 18, rate: 3.2, returnRate: 4.5 },
+    aero: { dragArea: 0.35, rollingResistance: 0.014 },
+    damageThreshold: 200,
+    maxHealth: 450,
+  },
+  truck: {
+    id: 'truck',
+    name: 'Bulwark Truck',
+    style: 'truck',
+    color: 0xd9531e,
+    mass: 4500,
+    length: 6.8,
+    width: 2.4,
+    height: 3.0,
+    groundClearance: 0.4,
+    comHeight: 1.0,
+    wheelbase: 4.2,
+    track: 2.0,
+    wheelRadius: 0.5,
+    wheelWidth: 0.3,
+    suspension: {
+      ...base.suspension,
+      restLength: 0.4,
+      maxTravel: 0.28,
+      stiffness: 30,
+      compression: 3.4,
+      relaxation: 4.0,
+    },
+    tyres: { ...base.tyres, grip: 0.95, sideRear: 1.0 },
+    engine: {
+      idleRpm: 700,
+      redlineRpm: 3800,
+      torqueCurve: [
+        [700, 500],
+        [1400, 760],
+        [2200, 800],
+        [3000, 680],
+        [3800, 520],
+      ],
+      engineBrakeTorque: 120,
+    },
+    gearbox: {
+      ratios: [5.2, 3.0, 1.9, 1.3, 1.0],
+      reverse: 5.0,
+      finalDrive: 4.4,
+      efficiency: 0.82,
+      shiftUpRpm: 3500,
+      shiftDownRpm: 1500,
+      shiftTime: 0.45,
+    },
+    drivetrain: 'rwd',
+    brakes: { maxForce: 42_000, frontBias: 0.58, handbrakeForce: 18_000 },
+    steering: { maxAngle: 0.5, halfLockSpeed: 14, rate: 1.6, returnRate: 2.6 },
+    aero: { dragArea: 3.2, rollingResistance: 0.018 },
+    damageThreshold: 1_200,
+    maxHealth: 2200,
   },
 };
 

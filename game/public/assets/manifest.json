@@ -480,6 +480,21 @@
         "groundHeight": 3,
         "floorHeight": 3
       }
+    },
+    "vehicle.car01": {
+      "url": "assets/vehicles/car01.glb",
+      "type": "gltf",
+      "bytes": 58596
+    },
+    "vehicle.bike01": {
+      "url": "assets/vehicles/bike01.glb",
+      "type": "gltf",
+      "bytes": 42136
+    },
+    "vehicle.truck01": {
+      "url": "assets/vehicles/truck01.glb",
+      "type": "gltf",
+      "bytes": 60388
     }
   }
 }
