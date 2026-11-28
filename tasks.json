@@ -2526,7 +2526,7 @@
     "T0031"
    ],
    "inputs": [],
-   "status": "queued",
+   "status": "claimed",
    "attempts": 1,
    "exclude": [],
    "chat": "C0008",
@@ -2545,7 +2545,7 @@
    "created_by": "owner (chat)",
    "created_at": "2026-11-27T08:37:26+05:30",
    "queued_at": "2026-11-29T03:28:04+05:30",
-   "claimed_by": null,
+   "claimed_by": "gpt-1",
    "result": {
     "by": "claude-1",
     "at": "2026-11-29T03:21:05+05:30",
@@ -2595,13 +2595,19 @@
      "actor": "gpt-1",
      "event": "review failed; sent back with feedback",
      "detail": "score 74 (needs 80)"
+    },
+    {
+     "at": "2026-11-29T03:33:39+05:30",
+     "actor": "gpt-1",
+     "event": "claimed",
+     "detail": "GPT-6.2 Sol"
     }
    ],
-   "updated_at": "2026-11-29T03:28:04+05:30",
-   "claimed_at": "2026-11-29T03:17:46+05:30",
-   "run_model": "claude-sonnet-5-5",
+   "updated_at": "2026-11-29T03:33:39+05:30",
+   "claimed_at": "2026-11-29T03:33:39+05:30",
+   "run_model": "gpt-6.2-sol",
    "run_effort": "medium",
-   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46193372998",
+   "run_url": "https://github.com/shloki-loki/CATE/actions/runs/46194692979",
    "review_queued_at": "2026-11-29T03:21:05+05:30",
    "reviewer": null,
    "reviewing_at": "2026-11-29T03:27:03+05:30",
