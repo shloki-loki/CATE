@@ -12,3 +12,20 @@ Nothing here is loaded by the browser directly.
   (architecture T0016 §0). T0018 defines the full pipeline and naming rules.
 - Conventions: 1 unit = 1 metre, +Y up, models face +Z, ids are lowercase dotted
   (`category.name##`).
+
+## Building variants
+
+Run `npm run buildings:export` from `game/` after installing dependencies. The
+generator reads `buildings/variants.json`. Each tier is `[width, depth, floors]`
+in metres with the widest tier first. Ground and upper floor heights, finishes,
+entrances, roof profiles and projecting trim are configurable. The exporter
+bakes one RGB atlas into each GLB and rejects files at or above 200,000 bytes,
+files above 2,000 triangles, and Khronos validator errors or warnings.
+
+Find models by city style using the manifest IDs. For example,
+`assets.url('building.beach_hotel01')` resolves a URL for Three.js's
+`GLTFLoader.loadAsync`. Each GLB's mesh node exposes the source style, centred
+tier footprints and vertical extents, floor heights, and roof data in glTF
+`extras` (Three.js `userData`). Place the origin at a lot's `(x, baseY, z)`.
+The manifest's `bounds` include projecting details and can be used to check
+lot clearance. The entries are ready for model placement in the city mesher.
