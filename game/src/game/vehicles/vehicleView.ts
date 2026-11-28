@@ -7,6 +7,7 @@ import {
   type Material,
   type Object3D,
 } from 'three';
+import type { CenteredWheelView } from '../components';
 import { WHEEL_NAMES, wheelConnection, type VehicleDef } from './defs';
 
 /**
@@ -27,6 +28,7 @@ const shared = {
   blue: new MeshStandardMaterial({ color: 0x2050ff, emissive: 0x1040ff, emissiveIntensity: 1.4 }),
 };
 const paints = new Map<number, MeshStandardMaterial>();
+const CENTERED_WHEEL_NAMES = ['visual_wheel_front', 'visual_wheel_rear'];
 
 function paint(color: number): MeshStandardMaterial {
   let m = paints.get(color);
@@ -48,8 +50,21 @@ export interface VehicleViewParts {
   wheelPivots: Object3D[];
   wheelSpinners: Object3D[];
   mounts: { x: number; y: number; z: number }[];
+  centeredWheels?: (CenteredWheelView | undefined)[];
+  /** Procedural geometry belongs to this view. Cloned glTF views borrow geometry. */
+  ownsGeometry: boolean;
   /** Per-vehicle tail-light material, so brake lights light up on this car only. */
-  brakeLights: MeshStandardMaterial;
+  brakeLights: MeshStandardMaterial | null;
+}
+
+export function disposeVehicleView({ root, ownsGeometry, brakeLights }: VehicleViewParts): void {
+  root.removeFromParent();
+  if (ownsGeometry) {
+    root.traverse((node) => {
+      if (node instanceof Mesh) node.geometry.dispose();
+    });
+  }
+  brakeLights?.dispose();
 }
 
 export function vehicleView(def: VehicleDef): VehicleViewParts {
@@ -125,7 +140,7 @@ function addLights(
   return brakeLights;
 }
 
-/** Motorbike: frame, tank, seat, handlebar, fork and engine block between the two wheel pairs. */
+/** Motorbike: frame, tank, seat, handlebar, fork and engine block between the two wheels. */
 function buildBike(root: Group, def: VehicleDef, body: Material): MeshStandardMaterial {
   const { length: L, groundClearance: gc } = def;
   root.add(box(0.2, 0.22, L * 0.55, shared.trim, 0, gc + 0.2, 0)); // frame + engine
@@ -158,7 +173,7 @@ function finishView(root: Group, def: VehicleDef, brakeLights: MeshStandardMater
   const wheelPivots: Object3D[] = [];
   const wheelSpinners: Object3D[] = [];
   const mounts: { x: number; y: number; z: number }[] = [];
-  const r = def.wheelRadius;
+  const bike = def.style === 'bike';
   for (let i = 0; i < 4; i++) {
     const m = wheelConnection(def, i);
     mounts.push(m);
@@ -166,27 +181,54 @@ function finishView(root: Group, def: VehicleDef, brakeLights: MeshStandardMater
     pivot.name = WHEEL_NAMES[i]!;
     pivot.position.set(m.x, m.y - def.suspension.restLength, m.z);
     const spinner = new Group();
-    const tyre = new Mesh(new CylinderGeometry(r, r, def.wheelWidth, 18), shared.tyre);
-    tyre.rotation.z = Math.PI / 2; // cylinder axis along X (the axle)
-    tyre.castShadow = true;
-    const rim = new Mesh(new CylinderGeometry(r * 0.62, r * 0.62, def.wheelWidth + 0.02, 10), shared.rim);
-    rim.rotation.z = Math.PI / 2;
-    // A spoke bar so the wheel visibly turns.
-    const spoke = new Mesh(new BoxGeometry(def.wheelWidth + 0.03, r * 1.1, r * 0.18), shared.trim);
-    spinner.add(tyre, rim, spoke);
+    if (!bike) addWheelMeshes(spinner, def);
     pivot.add(spinner);
     root.add(pivot);
     wheelPivots.push(pivot);
     wheelSpinners.push(spinner);
   }
-  return { root, wheelPivots, wheelSpinners, mounts, brakeLights };
+
+  const parts: VehicleViewParts = {
+    root,
+    wheelPivots,
+    wheelSpinners,
+    mounts,
+    brakeLights,
+    ownsGeometry: true,
+  };
+  if (bike) {
+    parts.centeredWheels = CENTERED_WHEEL_NAMES.map((name, axle) => {
+      const m = mounts[axle * 2]!;
+      const pivot = new Group();
+      pivot.name = name;
+      pivot.position.set(0, m.y - def.suspension.restLength, m.z);
+      const spinner = new Group();
+      addWheelMeshes(spinner, def);
+      pivot.add(spinner);
+      root.add(pivot);
+      return { pivot, spinner };
+    });
+  }
+  return parts;
+}
+
+function addWheelMeshes(spinner: Group, def: VehicleDef): void {
+  const r = def.wheelRadius;
+  const tyre = new Mesh(new CylinderGeometry(r, r, def.wheelWidth, 18), shared.tyre);
+  tyre.rotation.z = Math.PI / 2; // cylinder axis along X (the axle)
+  tyre.castShadow = true;
+  const rim = new Mesh(new CylinderGeometry(r * 0.62, r * 0.62, def.wheelWidth + 0.02, 10), shared.rim);
+  rim.rotation.z = Math.PI / 2;
+  // A spoke bar so the wheel visibly turns.
+  const spoke = new Mesh(new BoxGeometry(def.wheelWidth + 0.03, r * 1.1, r * 0.18), shared.trim);
+  spinner.add(tyre, rim, spoke);
 }
 
 /**
  * Use a loaded glTF vehicle (see tools/export-vehicles.mjs) instead of the code-built model.
  * The file must contain nodes wheel_FL/FR/RL/RR, each holding its spinning part as the first
  * child. Throws a clear error if a wheel node is missing. The returned root is a clone, so one
- * loaded scene can serve many cars (geometry and materials stay shared).
+ * loaded scene can serve many cars. Geometry and ordinary materials are borrowed.
  */
 export function vehicleViewFromModel(model: Object3D, def: VehicleDef): VehicleViewParts {
   const root = model.clone(true);
@@ -208,5 +250,20 @@ export function vehicleViewFromModel(model: Object3D, def: VehicleDef): VehicleV
     const m = (o as Mesh).material as MeshStandardMaterial | undefined;
     if (m && m.name === 'mat_brake_light') (o as Mesh).material = brakeLights ??= m.clone();
   });
-  return { root, wheelPivots, wheelSpinners, mounts, brakeLights: brakeLights ?? new MeshStandardMaterial() };
+  const parts: VehicleViewParts = {
+    root,
+    wheelPivots,
+    wheelSpinners,
+    mounts,
+    brakeLights,
+    ownsGeometry: false,
+  };
+  if (def.style === 'bike') {
+    parts.centeredWheels = CENTERED_WHEEL_NAMES.map((name) => {
+      const pivot = root.getObjectByName(name);
+      const spinner = pivot?.children[0];
+      return pivot && spinner ? { pivot, spinner } : undefined;
+    });
+  }
+  return parts;
 }

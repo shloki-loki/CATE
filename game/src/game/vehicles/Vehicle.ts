@@ -5,7 +5,7 @@ import { getVehicleDef, type VehicleDef } from './defs';
 import { createDriveState } from './drive';
 import { createDriveScratch, poseWheelParts, vehicleDriveTick, type DriveScratch } from './driveTick';
 import { vehicleDesc } from './spawn';
-import { vehicleView, vehicleViewFromModel, type VehicleViewParts } from './vehicleView';
+import { disposeVehicleView, vehicleView, vehicleViewFromModel, type VehicleViewParts } from './vehicleView';
 
 export interface VehicleOptions {
   /** Where the car stands (ground contact point between the axles). Default the origin. */
@@ -84,6 +84,14 @@ export class Vehicle {
   constructor(physics: PhysicsAPI, defId = 'sedan', opts: VehicleOptions = {}) {
     this.physics = physics;
     this.def = getVehicleDef(defId);
+    // Validate the model before creating a body the caller would have no handle to remove.
+    this.parts =
+      opts.view === false
+        ? null
+        : opts.model
+          ? vehicleViewFromModel(opts.model, this.def)
+          : vehicleView(this.def);
+    this.object3D = this.parts?.root ?? null;
     const p = opts.position ?? { x: 0, y: 0, z: 0 };
     // Spawn with the wheels just touching (static sag is a few centimetres).
     const { vehicle, body } = physics.createVehicle(
@@ -105,13 +113,6 @@ export class Vehicle {
     physics.getTransform(body, this.transform);
     this.copyToPrev();
 
-    this.parts =
-      opts.view === false
-        ? null
-        : opts.model
-          ? vehicleViewFromModel(opts.model, this.def)
-          : vehicleView(this.def);
-    this.object3D = this.parts?.root ?? null;
     this.syncView(1);
   }
 
@@ -251,21 +252,12 @@ export class Vehicle {
     return this.disposed;
   }
 
-  /** Remove the physics body and the model, and free this car's geometry. Safe to call twice. */
+  /** Remove the physics body and the model, and free per-instance resources. Safe to call twice. */
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
     this.physics.removeVehicle(this.handle);
-    const o = this.object3D;
-    if (o) {
-      o.removeFromParent();
-      // Geometry is per car; materials are shared between cars except the brake lights.
-      o.traverse((c) => {
-        const g = (c as { geometry?: { dispose(): void } }).geometry;
-        g?.dispose();
-      });
-      this.parts?.brakeLights.dispose();
-    }
+    if (this.parts) disposeVehicleView(this.parts);
   }
 
   private copyToPrev(): void {

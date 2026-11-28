@@ -345,8 +345,7 @@ export const VEHICLE_DEFS: Record<string, VehicleDef> = {
     groundClearance: 0.2,
     comHeight: 0.26,
     wheelbase: 1.4,
-    // The physics vehicle always has four wheel rays, so the bike carries two narrow pairs
-    // (front pair and rear pair 0.9 m apart, wide enough not to tip over under four-ray physics) that look like one front and one rear wheel.
+    // Four support rays use this track for stability. The visible tyres sit on the centreline.
     track: 0.9,
     wheelRadius: 0.3,
     wheelWidth: 0.14,

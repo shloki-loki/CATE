@@ -9,7 +9,7 @@
     "vehicle.bike01": {
       "url": "assets/vehicles/bike01.glb",
       "type": "gltf",
-      "bytes": 62132
+      "bytes": 42136
     },
     "vehicle.truck01": {
       "url": "assets/vehicles/truck01.glb",

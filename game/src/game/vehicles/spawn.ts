@@ -119,6 +119,7 @@ export function spawnVehicle(
       wheelPivots: v.wheelPivots,
       wheelSpinners: v.wheelSpinners,
       mounts: v.mounts,
+      centeredWheels: v.centeredWheels,
       brakeLights: v.brakeLights,
     });
     s.render.addToWorld(v.root, 'dynamic');

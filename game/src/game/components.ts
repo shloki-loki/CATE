@@ -70,6 +70,11 @@ export interface VehicleTelemetryData {
 }
 export const VehicleTelemetry = defineComponent<VehicleTelemetryData>('VehicleTelemetry');
 
+export interface CenteredWheelView {
+  pivot: Object3D;
+  spinner: Object3D;
+}
+
 /** Scene parts of a vehicle view that move on their own (created by vehicleView.ts). */
 export const VehicleParts = defineComponent<{
   /** Per wheel: pivot (steering + suspension) and the spinning wheel inside it. */
@@ -77,6 +82,8 @@ export const VehicleParts = defineComponent<{
   wheelSpinners: Object3D[];
   /** Chassis-space mount points, for placing the pivots. */
   mounts: { x: number; y: number; z: number }[];
+  /** Visible centreline wheels in front, rear order, where present. */
+  centeredWheels?: (CenteredWheelView | undefined)[];
   brakeLights: { emissiveIntensity: number } | null;
 }>('VehicleParts');
 
