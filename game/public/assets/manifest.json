@@ -1,4 +1,20 @@
 {
   "version": 1,
-  "assets": {}
+  "assets": {
+    "vehicle.car01": {
+      "url": "assets/vehicles/car01.glb",
+      "type": "gltf",
+      "bytes": 58596
+    },
+    "vehicle.bike01": {
+      "url": "assets/vehicles/bike01.glb",
+      "type": "gltf",
+      "bytes": 62132
+    },
+    "vehicle.truck01": {
+      "url": "assets/vehicles/truck01.glb",
+      "type": "gltf",
+      "bytes": 60388
+    }
+  }
 }

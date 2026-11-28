@@ -65,6 +65,9 @@ export function vehicleView(def: VehicleDef): VehicleViewParts {
   const cabinL = van ? L * 0.78 : def.style === 'sports' ? L * 0.4 : L * 0.5;
   const cabinZ = van ? -L * 0.08 : def.style === 'sports' ? -L * 0.06 : -L * 0.04;
 
+  if (def.style === 'bike') return finishView(root, def, buildBike(root, def, body));
+  if (def.style === 'truck') return finishView(root, def, buildTruck(root, def, body));
+
   root.add(box(W, lowerH, L, body, 0, gc + lowerH / 2, 0));
   const cabin = box(W * 0.9, cabinH, cabinL, body, 0, gc + lowerH + cabinH / 2, cabinZ);
   root.add(cabin);
@@ -79,6 +82,7 @@ export function vehicleView(def: VehicleDef): VehicleViewParts {
     root.add(box(W * 0.2, 0.12, 0.05, shared.head, s * W * 0.33, lightY, L / 2 + 0.01));
   }
   const brakeLights = new MeshStandardMaterial({
+    name: 'mat_brake_light',
     color: 0x8a0d12,
     emissive: 0xff1a1a,
     emissiveIntensity: 0.25,
@@ -96,6 +100,60 @@ export function vehicleView(def: VehicleDef): VehicleViewParts {
     root.add(box(W * 0.9, 0.06, 0.32, shared.trim, 0, gc + lowerH + 0.22, -L / 2 + 0.2)); // spoiler
   }
 
+  return finishView(root, def, brakeLights);
+}
+
+function addLights(
+  root: Group,
+  def: VehicleDef,
+  y: number,
+  spread: number,
+  z: number,
+  w: number,
+): MeshStandardMaterial {
+  const brakeLights = new MeshStandardMaterial({
+    name: 'mat_brake_light',
+    color: 0x8a0d12,
+    emissive: 0xff1a1a,
+    emissiveIntensity: 0.25,
+  });
+  for (const s of [1, -1]) {
+    root.add(box(w, 0.12, 0.05, shared.head, s * spread, y, z + 0.01));
+    root.add(box(w, 0.12, 0.05, brakeLights, s * spread, y, -z - 0.01));
+  }
+  void def;
+  return brakeLights;
+}
+
+/** Motorbike: frame, tank, seat, handlebar, fork and engine block between the two wheel pairs. */
+function buildBike(root: Group, def: VehicleDef, body: Material): MeshStandardMaterial {
+  const { length: L, groundClearance: gc } = def;
+  root.add(box(0.2, 0.22, L * 0.55, shared.trim, 0, gc + 0.2, 0)); // frame + engine
+  root.add(box(0.3, 0.26, 0.6, body, 0, gc + 0.5, 0.3)); // tank
+  root.add(box(0.28, 0.1, 0.65, shared.trim, 0, gc + 0.5, -0.4)); // seat
+  root.add(box(0.1, 0.5, 0.12, shared.trim, 0, gc + 0.45, L / 2 - 0.35)); // fork
+  root.add(box(0.7, 0.06, 0.06, shared.trim, 0, gc + 0.82, L / 2 - 0.4)); // handlebar
+  root.add(box(0.26, 0.2, 0.16, shared.glass, 0, gc + 0.72, L / 2 - 0.25)); // fairing
+  root.add(box(0.3, 0.1, 0.4, body, 0, gc + 0.45, -L / 2 + 0.3)); // tail
+  return addLights(root, def, gc + 0.6, 0.1, L / 2 - 0.12, 0.1);
+}
+
+/** Box truck: cab with a windscreen band, chassis rail, and a tall cargo box. */
+function buildTruck(root: Group, def: VehicleDef, body: Material): MeshStandardMaterial {
+  const { length: L, width: W, height: H, groundClearance: gc } = def;
+  const cabL = L * 0.28;
+  root.add(box(W * 0.95, 0.35, L, shared.trim, 0, gc + 0.2, 0)); // chassis
+  root.add(box(W, H * 0.62, cabL, body, 0, gc + 0.4 + (H * 0.62) / 2, L / 2 - cabL / 2)); // cab
+  root.add(box(W * 1.01, H * 0.2, cabL * 0.5, shared.glass, 0, gc + 0.4 + H * 0.4, L / 2 - cabL * 0.25)); // glass
+  root.add(
+    box(W, H - gc - 0.4, L - cabL - 0.15, shared.white, 0, gc + 0.4 + (H - gc - 0.4) / 2, -cabL / 2 - 0.07),
+  ); // cargo
+  root.add(box(W * 1.02, 0.25, 0.2, shared.trim, 0, gc + 0.3, L / 2)); // front bumper
+  root.add(box(W * 1.02, 0.25, 0.2, shared.trim, 0, gc + 0.3, -L / 2)); // rear bumper
+  return addLights(root, def, gc + 0.6, W * 0.36, L / 2, W * 0.2);
+}
+
+function finishView(root: Group, def: VehicleDef, brakeLights: MeshStandardMaterial): VehicleViewParts {
   // Wheels.
   const wheelPivots: Object3D[] = [];
   const wheelSpinners: Object3D[] = [];
@@ -122,4 +180,33 @@ export function vehicleView(def: VehicleDef): VehicleViewParts {
     wheelSpinners.push(spinner);
   }
   return { root, wheelPivots, wheelSpinners, mounts, brakeLights };
+}
+
+/**
+ * Use a loaded glTF vehicle (see tools/export-vehicles.mjs) instead of the code-built model.
+ * The file must contain nodes wheel_FL/FR/RL/RR, each holding its spinning part as the first
+ * child. Throws a clear error if a wheel node is missing. The returned root is a clone, so one
+ * loaded scene can serve many cars (geometry and materials stay shared).
+ */
+export function vehicleViewFromModel(model: Object3D, def: VehicleDef): VehicleViewParts {
+  const root = model.clone(true);
+  root.name = `vehicle.${def.id}`;
+  const wheelPivots: Object3D[] = [];
+  const wheelSpinners: Object3D[] = [];
+  const mounts: { x: number; y: number; z: number }[] = [];
+  for (let i = 0; i < 4; i++) {
+    const name = WHEEL_NAMES[i]!;
+    const pivot = root.getObjectByName(name);
+    if (!pivot) throw new Error(`vehicle model for '${def.id}' has no node '${name}'`);
+    wheelPivots.push(pivot);
+    wheelSpinners.push(pivot.children[0] ?? pivot);
+    mounts.push(wheelConnection(def, i));
+  }
+  // Each car gets its own brake-light material so only it lights up.
+  let brakeLights: MeshStandardMaterial | null = null;
+  root.traverse((o) => {
+    const m = (o as Mesh).material as MeshStandardMaterial | undefined;
+    if (m && m.name === 'mat_brake_light') (o as Mesh).material = brakeLights ??= m.clone();
+  });
+  return { root, wheelPivots, wheelSpinners, mounts, brakeLights: brakeLights ?? new MeshStandardMaterial() };
 }

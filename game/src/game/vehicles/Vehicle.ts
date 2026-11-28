@@ -5,7 +5,7 @@ import { getVehicleDef, type VehicleDef } from './defs';
 import { createDriveState } from './drive';
 import { createDriveScratch, poseWheelParts, vehicleDriveTick, type DriveScratch } from './driveTick';
 import { vehicleDesc } from './spawn';
-import { vehicleView, type VehicleViewParts } from './vehicleView';
+import { vehicleView, vehicleViewFromModel, type VehicleViewParts } from './vehicleView';
 
 export interface VehicleOptions {
   /** Where the car stands (ground contact point between the axles). Default the origin. */
@@ -14,6 +14,11 @@ export interface VehicleOptions {
   yaw?: number;
   /** Build the Three.js model. Default true; false for headless use (tests, servers). */
   view?: boolean;
+  /**
+   * A loaded glTF vehicle scene (nodes wheel_FL/FR/RL/RR) to use instead of the built-in
+   * model. It is cloned, so the same loaded scene can be passed for many cars.
+   */
+  model?: Object3D;
 }
 
 /** Anything a Three.js object can be added to (a Scene, a Group, ...). */
@@ -100,7 +105,12 @@ export class Vehicle {
     physics.getTransform(body, this.transform);
     this.copyToPrev();
 
-    this.parts = opts.view === false ? null : vehicleView(this.def);
+    this.parts =
+      opts.view === false
+        ? null
+        : opts.model
+          ? vehicleViewFromModel(opts.model, this.def)
+          : vehicleView(this.def);
     this.object3D = this.parts?.root ?? null;
     this.syncView(1);
   }
